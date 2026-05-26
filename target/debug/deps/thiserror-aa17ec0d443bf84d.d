@@ -1,0 +1,13 @@
+C:\Users\dutta\fullstack-program\W4-Frontend\D16-Csr-Reactivity-Signals\05-todo-list\target\debug\deps\thiserror-aa17ec0d443bf84d.d: C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\lib.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\aserror.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\display.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\provide.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\var.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\private.rs C:\Users\dutta\fullstack-program\W4-Frontend\D16-Csr-Reactivity-Signals\05-todo-list\target\debug\build\thiserror-e45275358dd0dfed\out/private.rs
+
+C:\Users\dutta\fullstack-program\W4-Frontend\D16-Csr-Reactivity-Signals\05-todo-list\target\debug\deps\libthiserror-aa17ec0d443bf84d.rmeta: C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\lib.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\aserror.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\display.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\provide.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\var.rs C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\private.rs C:\Users\dutta\fullstack-program\W4-Frontend\D16-Csr-Reactivity-Signals\05-todo-list\target\debug\build\thiserror-e45275358dd0dfed\out/private.rs
+
+C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\lib.rs:
+C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\aserror.rs:
+C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\display.rs:
+C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\provide.rs:
+C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\var.rs:
+C:\Users\dutta\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.18\src\private.rs:
+C:\Users\dutta\fullstack-program\W4-Frontend\D16-Csr-Reactivity-Signals\05-todo-list\target\debug\build\thiserror-e45275358dd0dfed\out/private.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\dutta\\fullstack-program\\W4-Frontend\\D16-Csr-Reactivity-Signals\\05-todo-list\\target\\debug\\build\\thiserror-e45275358dd0dfed\\out

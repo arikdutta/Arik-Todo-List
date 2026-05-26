@@ -1,0 +1,392 @@
+<!doctype html>
+<html>
+  <head>
+    
+<script type="module">
+import init, * as bindings from '/W4_D16_05-todo-list-17c8fb2a520ff01f.js';
+const wasm = await init({ module_or_path: '/W4_D16_05-todo-list-17c8fb2a520ff01f_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    <link rel="icon" href="/favicon-e9cbd8f50cc65bf2.ico" integrity="sha384-YobgLXwtz0GhXVUTHml49p32guapVFlEG8UpQdDVN3kekOqkQi+qSXEpwp+yM4BW"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        background: #0d1117;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e6edf3;
+      }
+
+      .app {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+      }
+
+      .container {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 16px;
+        padding: 2rem;
+        width: 100%;
+        max-width: 520px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 1.75rem;
+      }
+
+      .title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #e6edf3;
+        letter-spacing: -0.5px;
+      }
+
+      .subtitle {
+        font-size: 0.85rem;
+        color: #7d8590;
+        margin-top: 0.25rem;
+      }
+
+      .input-row {
+        display: flex;
+        gap: 0.625rem;
+        margin-bottom: 1rem;
+      }
+
+      .todo-input {
+        flex: 1;
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        color: #e6edf3;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .todo-input:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+      }
+
+      .todo-input::placeholder { color: #484f58; }
+
+      .add-btn {
+        background: #7c3aed;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+        white-space: nowrap;
+      }
+
+      .add-btn:hover  { background: #6d28d9; }
+      .add-btn:active { transform: scale(0.96); }
+
+      .filters {
+        display: flex;
+        gap: 0.375rem;
+        background: #0d1117;
+        border: 1px solid #21262d;
+        border-radius: 8px;
+        padding: 0.25rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .filter-btn {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: #7d8590;
+        padding: 0.45rem 0.5rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .filter-btn:hover:not(.active) { color: #c9d1d9; }
+
+      .filter-btn.active {
+        background: #21262d;
+        color: #e6edf3;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      }
+
+      .todo-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-height: 48px;
+      }
+
+      .todo-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: #0d1117;
+        border: 1px solid #21262d;
+        border-radius: 10px;
+        padding: 0.825rem 1rem;
+        transition: border-color 0.2s, opacity 0.2s;
+        animation: slide-in 0.18s ease;
+      }
+
+      @keyframes slide-in {
+        from { opacity: 0; transform: translateY(-6px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      .todo-item:hover { border-color: #30363d; }
+      .todo-item.completed { opacity: 0.55; }
+
+      .check-btn {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid #30363d;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        color: #fff;
+        flex-shrink: 0;
+        transition: all 0.2s;
+        padding: 0;
+      }
+
+      .check-btn:hover:not(.checked) { border-color: #7c3aed; }
+
+      .check-btn.checked {
+        background: #7c3aed;
+        border-color: #7c3aed;
+      }
+
+      .todo-text {
+        flex: 1;
+        color: #e6edf3;
+        font-size: 0.95rem;
+        cursor: pointer;
+        user-select: none;
+        word-break: break-word;
+      }
+
+      .todo-text.done-text {
+        text-decoration: line-through;
+        color: #484f58;
+      }
+
+      .remove-btn {
+        background: transparent;
+        border: none;
+        color: #484f58;
+        cursor: pointer;
+        font-size: 0.8rem;
+        padding: 0.3rem 0.45rem;
+        border-radius: 5px;
+        opacity: 0;
+        transition: all 0.2s;
+        flex-shrink: 0;
+      }
+
+      .todo-item:hover .remove-btn { opacity: 1; }
+
+      .remove-btn:hover {
+        color: #f85149;
+        background: rgba(248, 81, 73, 0.12);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 2rem 1rem;
+        color: #484f58;
+        font-size: 0.9rem;
+      }
+
+      .empty-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid #21262d;
+      }
+
+      .count {
+        color: #7d8590;
+        font-size: 0.825rem;
+      }
+
+      .clear-btn {
+        background: transparent;
+        border: none;
+        color: #7d8590;
+        cursor: pointer;
+        font-size: 0.825rem;
+        transition: color 0.2s;
+        padding: 0;
+      }
+
+      .clear-btn:hover { color: #f85149; }
+    </style>
+  <link rel="modulepreload" href="/W4_D16_05-todo-list-17c8fb2a520ff01f.js" crossorigin="anonymous" integrity="sha384-GZslxXcGpjFgh8sjz0hjGjwZZHr9B/6dr1sPwsQ6mQHbUQ2ZLzeNk2odDTKkHqak"><link rel="preload" href="/W4_D16_05-todo-list-17c8fb2a520ff01f_bg.wasm" crossorigin="anonymous" integrity="sha384-uVxRw1NctHIlVSF3ujnL3MAu6Dax5LTcSLQZaHGwBRAWQh2YZcpsvrpAbnroDtDn" as="fetch" type="application/wasm"></head>
+  <body><script>"use strict";
+
+(function () {
+
+    const address = '{{__TRUNK_ADDRESS__}}';
+    const base = '{{__TRUNK_WS_BASE__}}';
+    let protocol = '';
+    protocol =
+        protocol
+            ? protocol
+            : window.location.protocol === 'https:'
+                ? 'wss'
+                : 'ws';
+    const url = protocol + '://' + address + base + '.well-known/trunk/ws';
+
+    class Overlay {
+        constructor() {
+            // create an overlay
+            this._overlay = document.createElement("div");
+            const style = this._overlay.style;
+            style.height = "100vh";
+            style.width = "100vw";
+            style.position = "fixed";
+            style.top = "0";
+            style.left = "0";
+            style.backgroundColor = "rgba(222, 222, 222, 0.5)";
+            style.fontFamily = "sans-serif";
+            // not sure that's the right approach
+            style.zIndex = "1000000";
+            style.backdropFilter = "blur(1rem)";
+
+            const container = document.createElement("div");
+            // center it
+            container.style.position = "absolute";
+            container.style.top = "30%";
+            container.style.left = "15%";
+            container.style.maxWidth = "85%";
+
+            this._title = document.createElement("div");
+            this._title.innerText = "Build failure";
+            this._title.style.paddingBottom = "2rem";
+            this._title.style.fontSize = "2.5rem";
+
+            this._message = document.createElement("div");
+            this._message.style.whiteSpace = "pre-wrap";
+
+            const icon= document.createElement("div");
+            icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="#dc3545" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>';
+            this._title.prepend(icon);
+
+            container.append(this._title, this._message);
+            this._overlay.append(container);
+
+            this._inject();
+            window.setInterval(() => {
+                this._inject();
+            }, 250);
+        }
+
+        set reason(reason) {
+            this._message.textContent = reason;
+        }
+
+        _inject() {
+            if (!this._overlay.isConnected) {
+                // prepend it
+                document.body?.prepend(this._overlay);
+            }
+        }
+
+    }
+
+    class Client {
+        constructor(url) {
+            this.url = url;
+            this.poll_interval = 5000;
+            this._overlay = null;
+        }
+
+        start() {
+            const ws = new WebSocket(this.url);
+            ws.onmessage = (ev) => {
+                const msg = JSON.parse(ev.data);
+                switch (msg.type) {
+                    case "reload":
+                        this.reload();
+                        break;
+                    case "buildFailure":
+                        this.buildFailure(msg.data)
+                        break;
+                }
+            };
+            ws.onclose = () => this.onclose();
+        }
+
+        onclose() {
+            window.setTimeout(
+                () => {
+                    // when we successfully reconnect, we'll force a
+                    // reload (since we presumably lost connection to
+                    // trunk due to it being killed, so it will have
+                    // rebuilt on restart)
+                    const ws = new WebSocket(this.url);
+                    ws.onopen = () => window.location.reload();
+                    ws.onclose = () => this.onclose();
+                },
+                this.poll_interval);
+        }
+
+        reload() {
+            window.location.reload();
+        }
+
+        buildFailure({reason}) {
+            // also log the console
+            console.error("Build failed:", reason);
+
+            console.debug("Overlay", this._overlay);
+
+            if (!this._overlay) {
+                this._overlay = new Overlay();
+            }
+            this._overlay.reason = reason;
+        }
+    }
+
+    new Client(url).start();
+
+})()
+</script></body>
+</html>
